@@ -1,0 +1,48 @@
+SYMBOL GUIDE (Logisim drawings)
+This guide is generic. Not every symbol appears in every drawing.
+
+READING THE SHEETS
+- The circuit may be spread over several sheet images. Read every sheet.
+- A gate's identifier is printed inside it. A multiplexer, decoder or demultiplexer has its identifier printed just above it. Use the identifier as the row name.
+- A square with a label is an input pin. A circle with a label is an output pin.
+- An input name such as I3 can appear on several sheets; every copy is that same input.
+- A pin box with an x inside only marks a 1-bit pin; it carries no value.
+
+GATES (rectangular symbols)
+- Every gate is a rectangle with its function mark printed inside: & is AND; ≥1 is OR; =1 is XOR of two inputs; 2k+1 is XOR of three or more inputs (output 1 when an odd number of inputs are 1); 1 is BUF (one input).
+- A circle where the output leaves the rectangle inverts the output: & becomes NAND, ≥1 becomes NOR, =1 or 2k+1 becomes XNOR, 1 becomes NOT.
+- A circle where an input enters inverts only that input. Write ~ before that source.
+- A gate may face right, up or down. Its output leaves from the middle of one side and its inputs enter on the opposite side. The mark turns with the gate. The identifier (uNNN) is printed inside the rectangle, or just to its left when the gate faces up or down.
+- Gate input order: top to bottom for a gate facing right, left to right for a gate facing up or down.
+
+MULTIPLEXERS, DECODERS, DEMULTIPLEXERS
+- MUX (trapezoid marked MUX) has data inputs on its left, top to bottom, with the top one marked 0, and one output on its right. Two data inputs make a mux2 (pins 0, 1, S); four make a mux4 (pins 0, 1, 2, 3, S1, S0).
+- The select enters from below. For mux2 it is a single wire, S. For mux4, Decd and DMX it is a two-bit bus.
+- Decd is a dec2to4 decoder. Its outputs Y0 through Y3 are on the right, ordered top to bottom, with Y0 marked 0. Its select bus enters from below. The single wire beside the bus is enable EN. When EN is 1, the selected output is 1 and the other outputs are 0. When EN is 0, all outputs are 0.
+- DMX is a demux4. Its data input D is on the left, and its outputs Y0 through Y3 are on the right, ordered top to bottom, with Y0 marked 0. Its select bus enters from below. The selected output takes the value of D, and the other outputs are 0.
+
+FLIP-FLOPS AND LATCHES
+- Each flip-flop or latch is a rectangle with its identifier printed just above its top right corner.
+- A rectangle with a clock triangle is an edge-triggered flip-flop that acts on the rising edge of the wire on that pin; a circle in front of the triangle means it acts on the falling edge. The clock wire may come from CLK, from a gate, or from another flip-flop's output.
+- Data pins are on the left, labelled D, T, J and K, or S and R. Q is on the right at the top; QN, the inverted output, is the right-hand pin drawn with a circle at the bottom.
+- dff: Q takes D. tff: Q toggles when T = 1. jkff: J K = 00 hold, 01 reset, 10 set, 11 toggle. srff: S R = 00 hold, 01 reset, 10 set.
+- A rectangle marked E instead of a triangle is a dlatch: Q follows D while E = 1 and holds while E = 0. A circle in front of E makes it follow D while E = 0.
+- The small grey S at the middle of the top edge marks the asynchronous preset pin, PRE. The small grey R at the middle of the bottom edge marks the asynchronous clear pin, CLR. For an unconnected PRE or CLR pin, write 0 in the connection listing.
+
+CONNECTION REPORTING NOTATION
+
+List the sources for these components in the following pin order:
+
+dec2to4   EN A1 A0
+demux4    D S1 S0
+dff       D CLK PRE CLR
+tff       T CLK PRE CLR
+jkff      J K CLK PRE CLR
+srff      S R CLK PRE CLR
+dlatch    D EN PRE CLR
+
+Use the input name for a circuit input and the component identifier for a gate or MUX output. For a decoder or demultiplexer output, use <id>.Y0 through <id>.Y3. For a flip-flop or latch output, use <id>.Q or <id>.QN.
+
+Put ~ directly before the source when the receiving clock or latch enable pin has a bubble.
+
+
